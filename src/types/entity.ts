@@ -8,14 +8,9 @@ export interface UserToken {
 
 export interface UserInfo {
 	id: string;
-	email: string;
 	username: string;
 	password?: string;
-	avatar?: string;
-	roles?: Role[];
 	status?: BasicStatus;
-	permissions?: Permission[];
-	menu?: MenuTree[];
 }
 
 export interface Permission_Old {
@@ -56,9 +51,6 @@ export interface User extends CommonOptions {
 	id: string; // uuid
 	username: string;
 	password: string;
-	email: string;
-	phone?: string;
-	avatar?: string;
 }
 
 export interface Role extends CommonOptions {
@@ -82,7 +74,9 @@ export interface Menu extends CommonOptions, MenuMetaInfo {
 	type: PermissionType;
 }
 
-export type MenuMetaInfo = Partial<Pick<NavItemDataProps, "path" | "icon" | "caption" | "info" | "disabled" | "auth" | "hidden">> & {
+export type MenuMetaInfo = Partial<
+	Pick<NavItemDataProps, "path" | "icon" | "caption" | "info" | "disabled" | "auth" | "hidden">
+> & {
 	externalLink?: URL;
 	component?: string;
 };

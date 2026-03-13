@@ -2,18 +2,19 @@ import { useMutation } from "@tanstack/react-query";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import userService, { type SignInReq } from "@/api/services/userService";
+import userService, { type ManagedUser, type SignInReq } from "@/api/services/userService";
 
 import { toast } from "sonner";
-import type { UserInfo, UserToken } from "#/entity";
 import { StorageEnum } from "#/enum";
 
+type UserToken = { accessToken?: string; refreshToken?: string };
+
 type UserStore = {
-	userInfo: Partial<UserInfo>;
+	userInfo: Partial<ManagedUser>;
 	userToken: UserToken;
 
 	actions: {
-		setUserInfo: (userInfo: UserInfo) => void;
+		setUserInfo: (userInfo: ManagedUser) => void;
 		setUserToken: (token: UserToken) => void;
 		clearUserInfoAndToken: () => void;
 	};
@@ -49,8 +50,6 @@ const useUserStore = create<UserStore>()(
 
 export const useUserInfo = () => useUserStore((state) => state.userInfo);
 export const useUserToken = () => useUserStore((state) => state.userToken);
-export const useUserPermissions = () => useUserStore((state) => state.userInfo.permissions || []);
-export const useUserRoles = () => useUserStore((state) => state.userInfo.roles || []);
 export const useUserActions = () => useUserStore((state) => state.actions);
 
 export const useSignIn = () => {

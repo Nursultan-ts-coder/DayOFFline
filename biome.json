@@ -20,6 +20,12 @@
 		"enabled": true,
 		"rules": {
 			"recommended": true,
+			"correctness": {
+				"useExhaustiveDependencies": "off"
+			},
+			"style": {
+				"useImportType": "off"
+			},
 			"suspicious": {
 				"noExplicitAny": "off"
 			},
